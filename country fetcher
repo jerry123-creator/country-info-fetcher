@@ -1,0 +1,25 @@
+# import api for the data
+import requests
+
+def get_country(name):
+    url =f"https://restcountries.com/v3.1/name/{name}?fullText=true"
+    response = requests.get(url)
+
+    if response.status_code == 200:
+        data = response.json()
+        country = data[0]
+
+        print(f"Country: {country['name']['common']}")
+        print(f"Capital: {country['capital'][0]}")
+        print(f"Population: {country['population']}")
+        print(f"Region: {country['region']}")
+        currency = list(country['currencies'].values())[0]['name']
+        print(f"Currency: {currency}")
+    else:
+        print("Country not found")
+#take input from user for the country they want to know about
+country = input("Enter the country: ")
+
+#call the function
+get_country(country)
+
